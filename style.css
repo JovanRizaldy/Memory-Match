@@ -421,6 +421,7 @@ button:active {
     object-fit: cover;
 
     border-radius: 15px;
+    display: block;
 }
 
 /* Hover Effect */

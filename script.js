@@ -20,22 +20,22 @@ const TOTAL_PAIRS = 15;
 // Temporary symbols for testing.
 // Later, we'll replace these with actual images.
 
-const PAIR_SYMBOLS = [
-    "🌙",
-    "⭐",
-    "🌌",
-    "🪐",
-    "☄️",
-    "💜",
-    "🌠",
-    "✨",
-    "🌟",
-    "🛸",
-    "🌍",
-    "🌈",
-    "💫",
-    "🔮",
-    "🦋"
+const PAIR_IMAGES = [
+    "assets/images/photo1.jpeg",
+    "assets/images/photo2.jpeg",
+    "assets/images/photo3.jpeg",
+    "assets/images/photo4.jpeg",
+    "assets/images/photo5.jpeg",
+    "assets/images/photo6.jpeg",
+    "assets/images/photo7.jpeg",
+    "assets/images/photo8.jpeg",
+    "assets/images/photo9.jpeg",
+    "assets/images/photo10.jpeg",
+    "assets/images/photo11.jpeg",
+    "assets/images/photo12.jpeg",
+    "assets/images/photo13.jpeg",
+    "assets/images/photo14.jpeg",
+    "assets/images/photo15.jpeg"
 ];
 
 
@@ -104,20 +104,9 @@ function createBoxes() {
 
     let boxContents = [];
 
-    // Create 15 matching pairs.
-
-    PAIR_SYMBOLS.forEach((symbol, index) => {
-
-        boxContents.push({
-            id: index,
-            symbol: symbol
-        });
-
-        boxContents.push({
-            id: index,
-            symbol: symbol
-        });
-
+    PAIR_IMAGES.forEach((image, index) => {
+        boxContents.push({ id: index, image });
+        boxContents.push({ id: index, image });
     });
 
     // Randomize all 30 boxes.
@@ -136,19 +125,15 @@ function createBoxes() {
 
         box.innerHTML = `
             <div class="box-inner">
-
                 <div class="box-front"></div>
-
                 <div class="box-back">
-                    <span>${content.symbol}</span>
+                    <img src="${content.image}" alt="Memory photo ${content.id + 1}">
                 </div>
+            </div>`;
 
-            </div>
-        `;
-
-        box.addEventListener("click", () => {
-            flipBox(box);
-        });
+                box.addEventListener("click", () => {
+                    flipBox(box);
+                });
 
         gameBoard.appendChild(box);
 
