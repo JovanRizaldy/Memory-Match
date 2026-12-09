@@ -6,17 +6,17 @@
 :root {
     color-scheme: dark;
 
-    --bg-dark: #100B1D;
-    --bg-purple: #1B1230;
-    --panel: #241938;
-    --panel-light: #30204B;
+    --bg-dark: #160509;
+    --bg-purple: #280812;
+    --panel: #350C18;
+    --panel-light: #4A1020;
 
-    --purple: #A879E8;
-    --purple-light: #C9A7FF;
-    --pink: #E6A6E8;
+    --purple: #B51F3A;
+    --purple-light: #E0445F;
+    --pink: #FF8295;
 
-    --text-main: #F5EDFF;
-    --text-muted: #B8A9CE;
+    --text-primary: #FFF0F2;
+    --text-secondary: #D9A5AE;
 }
 
 /* ============================== */
@@ -54,40 +54,71 @@ body {
 /* ANIMATED STARS */
 /* ============================== */
 
+body {
+    background: linear-gradient(
+        135deg,
+        #160509,
+        #300813,
+        #4A0B1B,
+        #1B050D
+    );
+    background-size: 300% 300%;
+    animation: crimsonBackground 18s ease infinite;
+    overflow-x: hidden;
+    position: relative;
+}
+
 body::before,
 body::after {
     content: "";
     position: fixed;
-    inset: 0;
+    width: 160%;
+    height: 70%;
+    left: -30%;
+    border-radius: 45%;
     pointer-events: none;
-    z-index: 0;
+    z-index: -1;
+}
 
-    background-image:
-        radial-gradient(2px 2px at 20% 30%, white 50%, transparent),
-        radial-gradient(2px 2px at 70% 20%, #D9B8FF 50%, transparent),
-        radial-gradient(1.5px 1.5px at 40% 80%, white 50%, transparent),
-        radial-gradient(2px 2px at 85% 65%, #E6A6E8 50%, transparent),
-        radial-gradient(1px 1px at 10% 75%, white 50%, transparent),
-        radial-gradient(2px 2px at 55% 45%, #C9A7FF 50%, transparent);
-
-    background-size: 350px 350px;
-
-    animation: twinkle 4s ease-in-out infinite alternate;
+body::before {
+    top: 35%;
+    background: linear-gradient(
+        135deg,
+        rgba(190, 20, 55, 0.28),
+        rgba(100, 8, 30, 0.08),
+        rgba(230, 50, 80, 0.18)
+    );
+    filter: blur(55px);
+    animation: crimsonWave 12s ease-in-out infinite alternate;
 }
 
 body::after {
-    background-size: 500px 500px;
-    animation-delay: 2s;
-    opacity: 0.5;
+    top: 45%;
+    background: linear-gradient(
+        120deg,
+        rgba(255, 50, 85, 0.13),
+        rgba(120, 10, 35, 0.15),
+        rgba(190, 20, 55, 0.2)
+    );
+    filter: blur(70px);
+    animation: crimsonWave 17s ease-in-out infinite alternate-reverse;
 }
 
-@keyframes twinkle {
-    from {
-        opacity: 0.3;
-    }
+@keyframes crimsonBackground {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
 
-    to {
-        opacity: 1;
+@keyframes crimsonWave {
+    0% {
+        transform: translate(-5%, -10%) rotate(-8deg) scale(1);
+    }
+    50% {
+        transform: translate(8%, 5%) rotate(8deg) scale(1.12);
+    }
+    100% {
+        transform: translate(-3%, 12%) rotate(-5deg) scale(1.05);
     }
 }
 
