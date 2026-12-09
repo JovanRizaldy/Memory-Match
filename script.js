@@ -21,21 +21,21 @@ const TOTAL_PAIRS = 15;
 // Later, we'll replace these with actual images.
 
 const PAIR_IMAGES = [
-    "assets/images/photo1.jpeg",
-    "assets/images/photo2.jpeg",
-    "assets/images/photo3.jpeg",
-    "assets/images/photo4.jpeg",
-    "assets/images/photo5.jpeg",
-    "assets/images/photo6.jpeg",
-    "assets/images/photo7.jpeg",
-    "assets/images/photo8.jpeg",
-    "assets/images/photo9.jpeg",
-    "assets/images/photo10.jpeg",
-    "assets/images/photo11.jpeg",
-    "assets/images/photo12.jpeg",
-    "assets/images/photo13.jpeg",
-    "assets/images/photo14.jpeg",
-    "assets/images/photo15.jpeg"
+    "assets/photo1.jpeg",
+    "assets/photo2.jpeg",
+    "assets/photo3.jpeg",
+    "assets/photo4.jpeg",
+    "assets/photo5.jpeg",
+    "assets/photo6.jpeg",
+    "assets/photo7.jpeg",
+    "assets/photo8.jpeg",
+    "assets/photo9.jpeg",
+    "assets/photo10.jpeg",
+    "assets/photo11.jpeg",
+    "assets/photo12.jpeg",
+    "assets/photo13.jpeg",
+    "assets/photo14.jpeg",
+    "assets/photo15.jpeg"
 ];
 
 
