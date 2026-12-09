@@ -42,9 +42,9 @@ body {
 
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
 
-    padding: 20px;
+    padding: 24px 12px;
 
     overflow-x: hidden;
     position: relative;
@@ -54,71 +54,96 @@ body {
 /* ANIMATED STARS */
 /* ============================== */
 
+/* DEEP CRIMSON VAPORWAVE BACKGROUND */
+
 body {
     background: linear-gradient(
         135deg,
-        #160509,
-        #300813,
-        #4A0B1B,
-        #1B050D
+        #100208,
+        #29000D,
+        #480015,
+        #17000A
     );
     background-size: 300% 300%;
-    animation: crimsonBackground 18s ease infinite;
-    overflow-x: hidden;
+    animation: vaporwaveBase 12s ease infinite;
     position: relative;
+    isolation: isolate;
+    overflow-x: hidden;
 }
 
-body::before,
-body::after {
+/* Main flowing wave */
+body::before {
     content: "";
     position: fixed;
     width: 160%;
-    height: 70%;
+    height: 65vh;
     left: -30%;
-    border-radius: 45%;
-    pointer-events: none;
+    top: 20%;
     z-index: -1;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            120deg,
+            transparent 5%,
+            rgba(255, 0, 65, 0.75) 30%,
+            rgba(190, 0, 55, 0.5) 55%,
+            rgba(255, 35, 100, 0.7) 75%,
+            transparent 95%
+        );
+
+    border-radius: 45% 55% 35% 65%;
+    filter: blur(35px);
+
+    animation: vaporwaveFlow 9s ease-in-out infinite alternate;
 }
 
-body::before {
-    top: 35%;
-    background: linear-gradient(
-        135deg,
-        rgba(190, 20, 55, 0.28),
-        rgba(100, 8, 30, 0.08),
-        rgba(230, 50, 80, 0.18)
-    );
-    filter: blur(55px);
-    animation: crimsonWave 12s ease-in-out infinite alternate;
-}
-
+/* Secondary glowing wave */
 body::after {
+    content: "";
+    position: fixed;
+    width: 170%;
+    height: 55vh;
+    left: -35%;
     top: 45%;
-    background: linear-gradient(
-        120deg,
-        rgba(255, 50, 85, 0.13),
-        rgba(120, 10, 35, 0.15),
-        rgba(190, 20, 55, 0.2)
-    );
-    filter: blur(70px);
-    animation: crimsonWave 17s ease-in-out infinite alternate-reverse;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            110deg,
+            transparent,
+            rgba(130, 0, 40, 0.8),
+            rgba(255, 15, 85, 0.65),
+            rgba(180, 0, 65, 0.7),
+            transparent
+        );
+
+    border-radius: 60% 40% 65% 35%;
+    filter: blur(45px);
+
+    animation: vaporwaveFlow 13s ease-in-out infinite alternate-reverse;
 }
 
-@keyframes crimsonBackground {
+/* Background color movement */
+@keyframes vaporwaveBase {
     0% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
 }
 
-@keyframes crimsonWave {
+/* Wave movement */
+@keyframes vaporwaveFlow {
     0% {
-        transform: translate(-5%, -10%) rotate(-8deg) scale(1);
+        transform: translate(-8%, -10%) rotate(-12deg) scale(1);
     }
+
     50% {
-        transform: translate(8%, 5%) rotate(8deg) scale(1.12);
+        transform: translate(5%, 8%) rotate(8deg) scale(1.15);
     }
+
     100% {
-        transform: translate(-3%, 12%) rotate(-5deg) scale(1.05);
+        transform: translate(10%, -5%) rotate(-5deg) scale(1.08);
     }
 }
 
@@ -514,4 +539,26 @@ button:active {
 .box-back span {
     font-size: clamp(1.3rem, 5vw, 2.5rem);
     user-select: none;
+}
+
+/* CRIMSON VAPORWAVE INFO BOXES */
+
+.info-card {
+    background: linear-gradient(
+        145deg,
+        #3D0718,
+        #24040F
+    );
+
+    border: 1px solid rgba(255, 55, 95, 0.4);
+
+    box-shadow:
+        0 0 12px rgba(255, 20, 70, 0.12),
+        inset 0 0 15px rgba(255, 30, 75, 0.06);
+}
+
+.info-card strong {
+    color: #FF5478;
+    text-shadow:
+        0 0 8px rgba(255, 40, 85, 0.55);
 }
