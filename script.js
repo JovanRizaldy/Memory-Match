@@ -52,6 +52,10 @@ const restartButton = document.getElementById("restart-button");
 const movesDisplay = document.getElementById("moves");
 const timerDisplay = document.getElementById("timer");
 const pairsDisplay = document.getElementById("pairs");
+const victoryCard = document.getElementById("victory-card");
+const victoryMoves = document.getElementById("victory-moves");
+const victoryTime = document.getElementById("victory-time");
+const victoryRestartButton = document.getElementById("victory-restart-button");
 
 
 /* ============================== */
@@ -348,12 +352,10 @@ function endGame() {
 
     setTimeout(() => {
 
-        alert(
-            `Congratulations! 🌙\n\n` +
-            `You found all ${TOTAL_PAIRS} pairs!\n\n` +
-            `Moves: ${moves}\n` +
-            `Time: ${timerDisplay.textContent}`
-        );
+        victoryMoves.textContent = moves;
+        victoryTime.textContent = timerDisplay.textContent;
+
+        victoryCard.classList.remove("hidden");
 
     }, 500);
 
@@ -380,3 +382,11 @@ function restartGame() {
 startButton.addEventListener("click", startGame);
 
 restartButton.addEventListener("click", restartGame);
+
+victoryRestartButton.addEventListener("click", () => {
+
+    victoryCard.classList.add("hidden");
+
+    restartGame();
+
+});

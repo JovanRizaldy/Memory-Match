@@ -548,3 +548,137 @@ button:active {
     text-shadow:
         0 0 8px rgba(255, 40, 85, 0.55);
 }
+/* ============================== */
+/* VICTORY CARD */
+/* ============================== */
+
+.victory-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+    background: rgba(10, 0, 5, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.victory-overlay.hidden {
+    display: none;
+}
+
+.victory-card {
+    width: 100%;
+    max-width: 380px;
+    padding: 32px 24px;
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        #480B1B,
+        #24000D
+    );
+
+    border: 1px solid rgba(255, 69, 111, 0.6);
+    border-radius: 24px;
+
+    box-shadow:
+        0 0 25px rgba(255, 0, 65, 0.3),
+        0 0 60px rgba(190, 0, 65, 0.2);
+
+    animation: victoryAppear 0.5s ease-out;
+}
+
+.victory-icon {
+    font-size: 54px;
+    margin-bottom: 12px;
+    animation: victoryGlow 2s ease-in-out infinite alternate;
+}
+
+.victory-card h2 {
+    color: #FF456F;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.victory-card > p {
+    color: #FFF0F3;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+.victory-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.victory-stats div {
+    padding: 14px 8px;
+    background: rgba(255, 20, 80, 0.12);
+    border: 1px solid rgba(255, 69, 111, 0.25);
+    border-radius: 14px;
+}
+
+.victory-stats span {
+    display: block;
+    color: #E8A5B5;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.victory-stats strong {
+    display: block;
+    color: #FFF0F3;
+    font-size: 16px;
+}
+
+#victory-restart-button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+
+    background: linear-gradient(
+        135deg,
+        #E51B50,
+        #FF456F
+    );
+
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+
+    box-shadow: 0 5px 20px rgba(255, 0, 65, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#victory-restart-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 0, 65, 0.5);
+}
+
+@keyframes victoryAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.85) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes victoryGlow {
+    from {
+        filter: drop-shadow(0 0 5px rgba(255, 69, 111, 0.4));
+    }
+    to {
+        filter: drop-shadow(0 0 18px rgba(255, 69, 111, 0.9));
+    }
+}

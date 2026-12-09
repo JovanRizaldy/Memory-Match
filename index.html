@@ -75,12 +75,43 @@
 
         <!-- Game Version -->
         <footer class="game-footer">
-            <p>Memory Match • バージョン 1.0.012</p>
+            <p>Memory Match • バージョン 1.0.013</p>
         </footer>
 
     </main>
 
     <script src="script.js"></script>
+
+    <!-- VICTORY CARD -->
+    <div id="victory-card" class="victory-overlay hidden">
+        <div class="victory-card">
+            <div class="victory-icon">🌙</div>
+
+            <h2>Congratulations!</h2>
+            <p>You found all 15 pairs!</p>
+
+            <div class="victory-stats">
+                <div>
+                    <span>Pairs</span>
+                    <strong id="victory-pairs">15 / 15</strong>
+                </div>
+
+                <div>
+                    <span>Moves</span>
+                    <strong id="victory-moves">0</strong>
+                </div>
+
+                <div>
+                    <span>Time</span>
+                    <strong id="victory-time">00:00</strong>
+                </div>
+            </div>
+
+            <button id="victory-restart-button">
+                Play Again ✨
+            </button>
+        </div>
+    </div>
 
 </body>
 </html>
