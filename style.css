@@ -1,6 +1,6 @@
 
 /* ============================== */
-/* MEMORY MATCH - GALAXY THEME */
+/* MEMORY MATCH - CRIMSON RED THEME */
 /* ============================== */
 
 :root {
@@ -177,15 +177,15 @@ body::after {
 
     padding: 25px;
 
-    background: rgba(27, 18, 48, 0.88);
+    background: rgba(49, 7, 19, 0.92);
 
-    border: 1px solid rgba(200, 160, 255, 0.2);
+    border: 1px solid rgba(255, 69, 111, 0.25);
 
     border-radius: 24px;
 
     box-shadow:
-        0 0 30px rgba(137, 87, 200, 0.15),
-        0 0 80px rgba(137, 87, 200, 0.08);
+        0 0 30px rgba(229, 27, 80, 0.18),
+        0 0 80px rgba(180, 0, 45, 0.12);
 
     backdrop-filter: blur(12px);
 }
@@ -204,8 +204,8 @@ body::after {
     color: var(--purple-light);
 
     text-shadow:
-        0 0 10px rgba(168, 121, 232, 0.7),
-        0 0 25px rgba(168, 121, 232, 0.3);
+        0 0 10px rgba(255, 69, 111, 0.7),
+        0 0 25px rgba(229, 27, 80, 0.4);
 
     margin-bottom: 8px;
 }
@@ -263,20 +263,20 @@ body::after {
 
     background: var(--panel);
 
-    border: 1px solid rgba(200, 160, 255, 0.2);
+    border: 1px solid rgba(255, 69, 111, 0.25);
 
     border-radius: 18px;
 
     padding: 30px 20px;
 
-    box-shadow: 0 0 20px rgba(168, 121, 232, 0.08);
+    box-shadow: 0 0 20px rgba(229, 27, 80, 0.12);
 }
 
 .intro-icon {
     font-size: 3.5rem;
     margin-bottom: 15px;
 
-    filter: drop-shadow(0 0 12px rgba(200, 160, 255, 0.5));
+    filter: drop-shadow(0 0 12px rgba(255, 69, 111, 0.6));
 }
 
 .game-intro h2 {
@@ -305,9 +305,9 @@ button {
 
     background: linear-gradient(
         135deg,
-        #8D5BD1,
-        #B47AE8,
-        #D18BD8
+        #B51F3A,
+        #E0445F,
+        #FF6B86
     );
 
     padding: 13px 25px;
@@ -318,7 +318,7 @@ button {
     font-weight: bold;
 
     box-shadow:
-        0 0 15px rgba(168, 121, 232, 0.35);
+        0 0 15px rgba(229, 27, 80, 0.4);
 
     transition:
         transform 0.2s ease,
@@ -329,7 +329,7 @@ button:hover {
     transform: translateY(-3px);
 
     box-shadow:
-        0 0 20px rgba(200, 160, 255, 0.6);
+        0 0 20px rgba(255, 69, 111, 0.65);
 }
 
 button:active {
@@ -357,14 +357,6 @@ button:active {
     display: none;
     justify-content: center;
     margin-top: 20px;
-}
-
-#restart-button {
-    background: linear-gradient(
-        135deg,
-        #493267,
-        #76509B
-    );
 }
 
 /* ============================== */
@@ -444,20 +436,19 @@ button:active {
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
 
-    border: 1px solid rgba(200, 160, 255, 0.35);
-}
+    border: 1px solid rgba(255, 69, 111, 0.35);}
 
 .box-front {
     background: linear-gradient(
         145deg,
-        #493267,
-        #241938,
-        #382052
+        #70152F,
+        #350C18,
+        #501020
     );
 
     box-shadow:
-        0 0 12px rgba(168, 121, 232, 0.2),
-        inset 0 0 15px rgba(200, 160, 255, 0.08);
+        0 0 12px rgba(229, 27, 80, 0.22),
+        inset 0 0 15px rgba(255, 69, 111, 0.12);
 }
 
 .box-front::after {
@@ -465,18 +456,18 @@ button:active {
 
     font-size: 2rem;
 
-    color: #E0C5FF;
+    color: #FFB3C3;
 
     text-shadow:
-        0 0 10px #B47AE8,
-        0 0 20px #A879E8;
+        0 0 10px #FF456F,
+        0 0 20px #E51B50;
 }
 
 .box-back {
     background: linear-gradient(
         145deg,
-        #382052,
-        #241938
+        #501020,
+        #310713
     );
 
     transform: rotateY(180deg);
@@ -484,7 +475,7 @@ button:active {
     overflow: hidden;
 
     box-shadow:
-        0 0 15px rgba(168, 121, 232, 0.3);
+        0 0 15px rgba(229, 27, 80, 0.3);
 }
 
 .box-back img {
@@ -510,12 +501,12 @@ button:active {
     cursor: default;
 
     filter:
-        drop-shadow(0 0 8px rgba(180, 122, 232, 0.7));
+        drop-shadow(0 0 8px rgba(255, 69, 111, 0.7));
 }
 
 .memory-box.matched .box-front,
 .memory-box.matched .box-back {
-    border-color: #D8B4FF;
+    border-color: #FF8CA8;
 }
 
 /* Mobile Box Styling */
@@ -543,11 +534,11 @@ button:active {
     margin-top: 25px;
     padding-top: 15px;
 
-    border-top: 1px solid rgba(200, 160, 255, 0.12);
+    border-top: 1px solid rgba(255, 69, 111, 0.18);
 }
 
 .game-footer p {
-    color: #827396;
+    color: #D17A91;
     font-size: 0.7rem;
     letter-spacing: 1px;
     opacity: 0.8;
