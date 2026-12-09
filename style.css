@@ -478,3 +478,8 @@ button:active {
     letter-spacing: 1px;
     opacity: 0.8;
 }
+
+.box-back span {
+    font-size: clamp(1.3rem, 5vw, 2.5rem);
+    user-select: none;
+}
