@@ -58,75 +58,87 @@ body {
 /* NEON CRIMSON WAVING LINES */
 /* ================================= */
 
+/* DEEP CRIMSON VAPORWAVE BACKGROUND */
+
 body::before {
     content: "";
     position: fixed;
-    inset: 0;
-
+    inset: -30%;
     z-index: 0;
     pointer-events: none;
 
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='300' viewBox='0 0 900 300'%3E%3Cpath d='M0 100 C150 0 300 200 450 100 S750 0 900 100' fill='none' stroke='%23ff174f' stroke-width='3'/%3E%3Cpath d='M0 150 C150 50 300 250 450 150 S750 50 900 150' fill='none' stroke='%23ff456f' stroke-width='2'/%3E%3Cpath d='M0 200 C150 100 300 300 450 200 S750 100 900 200' fill='none' stroke='%23b51f3a' stroke-width='3'/%3E%3C/svg%3E");
+    background:
+        radial-gradient(
+            ellipse at 25% 45%,
+            rgba(255, 0, 65, 0.85),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 75% 60%,
+            rgba(190, 0, 65, 0.8),
+            transparent 40%
+        ),
+        linear-gradient(
+            125deg,
+            transparent 25%,
+            rgba(255, 20, 80, 0.5) 45%,
+            rgba(100, 0, 35, 0.3) 60%,
+            transparent 80%
+        );
 
-    background-size: 900px 300px;
-    background-repeat: repeat;
+    filter: blur(35px);
 
-    opacity: 0.85;
-
-    filter:
-        drop-shadow(0 0 5px #ff174f)
-        drop-shadow(0 0 12px #ff174f);
-
-    animation: neonWaveMove 12s linear infinite;
+    animation: crimsonFlow 10s ease-in-out infinite alternate;
 }
-
-/* Secondary wave layer */
 
 body::after {
     content: "";
     position: fixed;
-    inset: 0;
+    width: 150%;
+    height: 55vh;
+    left: -25%;
+    top: 30%;
 
     z-index: 0;
     pointer-events: none;
 
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='250' viewBox='0 0 700 250'%3E%3Cpath d='M0 80 C120 200 230 -40 350 80 S580 200 700 80' fill='none' stroke='%23ff7898' stroke-width='2'/%3E%3Cpath d='M0 140 C120 260 230 20 350 140 S580 260 700 140' fill='none' stroke='%23e51b50' stroke-width='3'/%3E%3C/svg%3E");
+    border-radius: 45% 55% 60% 40%;
 
-    background-size: 700px 250px;
-    background-repeat: repeat;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(130, 0, 45, 0.2),
+        rgba(255, 0, 80, 0.7),
+        rgba(210, 0, 65, 0.4),
+        transparent
+    );
 
-    opacity: 0.55;
+    filter: blur(28px);
 
-    filter:
-        drop-shadow(0 0 6px #ff456f)
-        drop-shadow(0 0 15px #e51b50);
-
-    animation: neonWaveReverse 16s linear infinite;
+    animation: crimsonWave 7s ease-in-out infinite alternate;
 }
 
-/* Wave movement */
-
-@keyframes neonWaveMove {
-    from {
-        background-position: 0 0;
-        transform: translateY(-20px);
+@keyframes crimsonFlow {
+    0% {
+        transform: translate(-8%, -5%) rotate(-12deg) scale(1);
     }
 
-    to {
-        background-position: 900px 0;
-        transform: translateY(20px);
+    50% {
+        transform: translate(5%, 8%) rotate(8deg) scale(1.15);
+    }
+
+    100% {
+        transform: translate(10%, -8%) rotate(-8deg) scale(1.08);
     }
 }
 
-@keyframes neonWaveReverse {
-    from {
-        background-position: 700px 0;
-        transform: translateY(25px);
+@keyframes crimsonWave {
+    0% {
+        transform: translateX(-12%) rotate(-10deg);
     }
 
-    to {
-        background-position: 0 0;
-        transform: translateY(-25px);
+    100% {
+        transform: translateX(12%) rotate(12deg);
     }
 }
 
