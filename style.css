@@ -1,0 +1,328 @@
+
+/* ============================== */
+/* MEMORY MATCH - GALAXY THEME */
+/* ============================== */
+
+:root {
+    color-scheme: dark;
+
+    --bg-dark: #100B1D;
+    --bg-purple: #1B1230;
+    --panel: #241938;
+    --panel-light: #30204B;
+
+    --purple: #A879E8;
+    --purple-light: #C9A7FF;
+    --pink: #E6A6E8;
+
+    --text-main: #F5EDFF;
+    --text-muted: #B8A9CE;
+}
+
+/* ============================== */
+/* GENERAL RESET */
+/* ============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(ellipse at 20% 20%, #382052 0%, transparent 45%),
+        radial-gradient(ellipse at 80% 70%, #29204D 0%, transparent 45%),
+        linear-gradient(135deg, #100B1D, #1B1230, #100B1D);
+
+    color: var(--text-main);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ============================== */
+/* ANIMATED STARS */
+/* ============================== */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, white 50%, transparent),
+        radial-gradient(2px 2px at 70% 20%, #D9B8FF 50%, transparent),
+        radial-gradient(1.5px 1.5px at 40% 80%, white 50%, transparent),
+        radial-gradient(2px 2px at 85% 65%, #E6A6E8 50%, transparent),
+        radial-gradient(1px 1px at 10% 75%, white 50%, transparent),
+        radial-gradient(2px 2px at 55% 45%, #C9A7FF 50%, transparent);
+
+    background-size: 350px 350px;
+
+    animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+body::after {
+    background-size: 500px 500px;
+    animation-delay: 2s;
+    opacity: 0.5;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.3;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ============================== */
+/* MAIN GAME CONTAINER */
+/* ============================== */
+
+.game-container {
+    width: 100%;
+    max-width: 500px;
+
+    position: relative;
+    z-index: 1;
+
+    padding: 25px;
+
+    background: rgba(27, 18, 48, 0.88);
+
+    border: 1px solid rgba(200, 160, 255, 0.2);
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 0 30px rgba(137, 87, 200, 0.15),
+        0 0 80px rgba(137, 87, 200, 0.08);
+
+    backdrop-filter: blur(12px);
+}
+
+/* ============================== */
+/* GAME HEADER */
+/* ============================== */
+
+.game-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.game-header h1 {
+    font-size: 2rem;
+    color: var(--purple-light);
+
+    text-shadow:
+        0 0 10px rgba(168, 121, 232, 0.7),
+        0 0 25px rgba(168, 121, 232, 0.3);
+
+    margin-bottom: 8px;
+}
+
+.game-header p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+/* ============================== */
+/* GAME INFORMATION */
+/* ============================== */
+
+.game-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+
+    margin-bottom: 25px;
+}
+
+.info-card {
+    background: var(--panel);
+
+    border: 1px solid rgba(200, 160, 255, 0.15);
+
+    border-radius: 14px;
+
+    padding: 12px 8px;
+
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.info-card span {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.info-card strong {
+    color: var(--purple-light);
+    font-size: 1.2rem;
+}
+
+/* ============================== */
+/* GAME INTRODUCTION */
+/* ============================== */
+
+.game-intro {
+    text-align: center;
+
+    background: var(--panel);
+
+    border: 1px solid rgba(200, 160, 255, 0.2);
+
+    border-radius: 18px;
+
+    padding: 30px 20px;
+
+    box-shadow: 0 0 20px rgba(168, 121, 232, 0.08);
+}
+
+.intro-icon {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+
+    filter: drop-shadow(0 0 12px rgba(200, 160, 255, 0.5));
+}
+
+.game-intro h2 {
+    color: var(--purple-light);
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+}
+
+.game-intro p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* ============================== */
+/* BUTTONS */
+/* ============================== */
+
+button {
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #8D5BD1,
+        #B47AE8,
+        #D18BD8
+    );
+
+    padding: 13px 25px;
+
+    border-radius: 30px;
+
+    font-size: 0.95rem;
+    font-weight: bold;
+
+    box-shadow:
+        0 0 15px rgba(168, 121, 232, 0.35);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 20px rgba(200, 160, 255, 0.6);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+/* ============================== */
+/* GAME BOARD */
+/* ============================== */
+
+.game-board {
+    display: none;
+
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+/* ============================== */
+/* GAME CONTROLS */
+/* ============================== */
+
+.game-controls {
+    display: none;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+#restart-button {
+    background: linear-gradient(
+        135deg,
+        #493267,
+        #76509B
+    );
+}
+
+/* ============================== */
+/* MOBILE RESPONSIVENESS */
+/* ============================== */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .game-container {
+        padding: 18px;
+        border-radius: 20px;
+    }
+
+    .game-header h1 {
+        font-size: 1.65rem;
+    }
+
+    .game-info {
+        gap: 7px;
+    }
+
+    .info-card {
+        padding: 10px 5px;
+    }
+
+    .game-board {
+        gap: 9px;
+    }
+
+}
