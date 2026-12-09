@@ -458,3 +458,23 @@ button:active {
     }
 
 }
+
+
+/* ============================== */
+/* GAME FOOTER / VERSION */
+/* ============================== */
+
+.game-footer {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 15px;
+
+    border-top: 1px solid rgba(200, 160, 255, 0.12);
+}
+
+.game-footer p {
+    color: #827396;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
