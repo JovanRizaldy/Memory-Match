@@ -270,8 +270,8 @@ button:active {
 .game-board {
     display: none;
 
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
 
     margin-top: 20px;
 }
@@ -322,7 +322,139 @@ button:active {
     }
 
     .game-board {
-        gap: 9px;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+    }
+
+}
+
+
+/* ============================== */
+/* MYSTERY BOXES */
+/* ============================== */
+
+.memory-box {
+    aspect-ratio: 1 / 1;
+
+    position: relative;
+    perspective: 800px;
+
+    cursor: pointer;
+}
+
+.box-inner {
+    width: 100%;
+    height: 100%;
+
+    position: relative;
+
+    transform-style: preserve-3d;
+
+    transition: transform 0.6s ease;
+}
+
+.memory-box.flipped .box-inner {
+    transform: rotateY(180deg);
+}
+
+.box-front,
+.box-back {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 16px;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    border: 1px solid rgba(200, 160, 255, 0.35);
+}
+
+.box-front {
+    background: linear-gradient(
+        145deg,
+        #493267,
+        #241938,
+        #382052
+    );
+
+    box-shadow:
+        0 0 12px rgba(168, 121, 232, 0.2),
+        inset 0 0 15px rgba(200, 160, 255, 0.08);
+}
+
+.box-front::after {
+    content: "✦";
+
+    font-size: 2rem;
+
+    color: #E0C5FF;
+
+    text-shadow:
+        0 0 10px #B47AE8,
+        0 0 20px #A879E8;
+}
+
+.box-back {
+    background: linear-gradient(
+        145deg,
+        #382052,
+        #241938
+    );
+
+    transform: rotateY(180deg);
+
+    overflow: hidden;
+
+    box-shadow:
+        0 0 15px rgba(168, 121, 232, 0.3);
+}
+
+.box-back img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 15px;
+}
+
+/* Hover Effect */
+
+.memory-box:not(.matched):hover {
+    filter: brightness(1.2);
+    transform: translateY(-3px);
+}
+
+/* Matched Boxes */
+
+.memory-box.matched {
+    cursor: default;
+
+    filter:
+        drop-shadow(0 0 8px rgba(180, 122, 232, 0.7));
+}
+
+.memory-box.matched .box-front,
+.memory-box.matched .box-back {
+    border-color: #D8B4FF;
+}
+
+/* Mobile Box Styling */
+
+@media (max-width: 480px) {
+
+    .box-front,
+    .box-back {
+        border-radius: 12px;
+    }
+
+    .box-front::after {
+        font-size: 1.5rem;
     }
 
 }
