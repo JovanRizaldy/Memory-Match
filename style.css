@@ -6,17 +6,21 @@
 :root {
     color-scheme: dark;
 
-    --bg-dark: #160509;
-    --bg-purple: #280812;
-    --panel: #350C18;
-    --panel-light: #4A1020;
+    --bg-dark: #100208;
+    --bg-purple: #24000D;
+    --panel: #310713;
+    --panel-light: #480B1B;
 
-    --purple: #B51F3A;
-    --purple-light: #E0445F;
-    --pink: #FF8295;
+    --purple: #E51B50;
+    --purple-light: #FF456F;
+    --pink: #FF8CA8;
 
-    --text-primary: #FFF0F2;
-    --text-secondary: #D9A5AE;
+    --text-primary: #FFF0F3;
+    --text-secondary: #E8A5B5;
+
+    /* Compatibility with existing CSS */
+    --text-main: #FFF0F3;
+    --text-muted: #D9A0AE;
 }
 
 /* ============================== */
@@ -57,85 +61,88 @@ body {
 /* DEEP CRIMSON VAPORWAVE BACKGROUND */
 
 body {
-    background: linear-gradient(
-        135deg,
-        #100208,
-        #29000D,
-        #480015,
-        #17000A
-    );
-    background-size: 300% 300%;
-    animation: vaporwaveBase 12s ease infinite;
+    font-family: 'Trebuchet MS', sans-serif;
+    min-height: 100vh;
+
+    background: #100208;
+    color: var(--text-primary);
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: 24px 12px;
+    overflow-x: hidden;
+
     position: relative;
     isolation: isolate;
-    overflow-x: hidden;
 }
 
-/* Main flowing wave */
+/* Main animated crimson waves */
+
 body::before {
     content: "";
     position: fixed;
-    width: 160%;
-    height: 65vh;
-    left: -30%;
-    top: 20%;
-    z-index: -1;
+    inset: -30%;
+    z-index: 0;
     pointer-events: none;
 
     background:
+        radial-gradient(
+            ellipse at 25% 45%,
+            rgba(255, 0, 65, 0.85),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 75% 60%,
+            rgba(190, 0, 65, 0.8),
+            transparent 40%
+        ),
         linear-gradient(
-            120deg,
-            transparent 5%,
-            rgba(255, 0, 65, 0.75) 30%,
-            rgba(190, 0, 55, 0.5) 55%,
-            rgba(255, 35, 100, 0.7) 75%,
-            transparent 95%
+            125deg,
+            transparent 25%,
+            rgba(255, 20, 80, 0.5) 45%,
+            rgba(100, 0, 35, 0.3) 60%,
+            transparent 80%
         );
 
-    border-radius: 45% 55% 35% 65%;
     filter: blur(35px);
 
-    animation: vaporwaveFlow 9s ease-in-out infinite alternate;
+    animation: crimsonFlow 10s ease-in-out infinite alternate;
 }
 
-/* Secondary glowing wave */
+/* Secondary moving wave */
+
 body::after {
     content: "";
     position: fixed;
-    width: 170%;
+    width: 150%;
     height: 55vh;
-    left: -35%;
-    top: 45%;
-    z-index: -1;
+    left: -25%;
+    top: 30%;
+
+    z-index: 0;
     pointer-events: none;
 
-    background:
-        linear-gradient(
-            110deg,
-            transparent,
-            rgba(130, 0, 40, 0.8),
-            rgba(255, 15, 85, 0.65),
-            rgba(180, 0, 65, 0.7),
-            transparent
-        );
+    border-radius: 45% 55% 60% 40%;
 
-    border-radius: 60% 40% 65% 35%;
-    filter: blur(45px);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(130, 0, 45, 0.2),
+        rgba(255, 0, 80, 0.7),
+        rgba(210, 0, 65, 0.4),
+        transparent
+    );
 
-    animation: vaporwaveFlow 13s ease-in-out infinite alternate-reverse;
+    filter: blur(28px);
+
+    animation: crimsonWave 7s ease-in-out infinite alternate;
 }
 
-/* Background color movement */
-@keyframes vaporwaveBase {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
-
-/* Wave movement */
-@keyframes vaporwaveFlow {
+@keyframes crimsonFlow {
     0% {
-        transform: translate(-8%, -10%) rotate(-12deg) scale(1);
+        transform: translate(-8%, -5%) rotate(-12deg) scale(1);
     }
 
     50% {
@@ -143,7 +150,17 @@ body::after {
     }
 
     100% {
-        transform: translate(10%, -5%) rotate(-5deg) scale(1.08);
+        transform: translate(10%, -8%) rotate(-8deg) scale(1.08);
+    }
+}
+
+@keyframes crimsonWave {
+    0% {
+        transform: translateX(-12%) rotate(-10deg);
+    }
+
+    100% {
+        transform: translateX(12%) rotate(12deg);
     }
 }
 
